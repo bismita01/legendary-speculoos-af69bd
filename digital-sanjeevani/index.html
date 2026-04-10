@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1a7a4a" />
+  <meta name="description" content="Digital Sanjeevani - Rural-first Healthcare Web App" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Digital Sanjeevani</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🌿</span>
+        <div>
+          <h1>Digital Sanjeevani</h1>
+          <p class="tagline">Rural-First Healthcare for Every Indian</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)">
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+          <option value="bn">বাংলা</option>
+          <option value="mr">मराठी</option>
+        </select>
+        <button class="btn-low-bw" onclick="toggleLowBandwidth()" id="bwBtn">🌐 Low-BW Mode</button>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#home" class="nav-link active" onclick="showSection('home')">Home</a>
+      <a href="#symptom" class="nav-link" onclick="showSection('symptom')">Symptom Checker</a>
+      <a href="#scanner" class="nav-link" onclick="showSection('scanner')">Disease Scanner</a>
+      <a href="#queue" class="nav-link" onclick="showSection('queue')">Hospital Queue</a>
+      <a href="#asha" class="nav-link" onclick="showSection('asha')">ASHA Dashboard</a>
+      <a href="#sos" class="nav-link" onclick="showSection('sos')">SOS / Emergency</a>
+    </nav>
+  </header>
+
+  <!-- Low Bandwidth Banner -->
+  <div id="lowBwBanner" class="low-bw-banner hidden">
+    ⚡ Low-Bandwidth Mode Active — Images and animations reduced for faster loading.
+  </div>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- HOME SECTION -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <div class="hero-text">
+          <h2 data-i18n="hero_title">Bringing Healthcare to Every Village</h2>
+          <p data-i18n="hero_sub">Voice-powered, multilingual, and offline-ready healthcare support for rural India.</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="showSection('symptom')">Check Symptoms</button>
+            <button class="btn-secondary" onclick="showSection('sos')">🚨 Emergency SOS</button>
+          </div>
+        </div>
+        <div class="hero-img low-bw-hide">
+          <div class="hero-illustration">
+            <span class="big-icon">🏥</span>
+            <span class="big-icon">🌾</span>
+            <span class="big-icon">📱</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat"><span class="stat-num">6L+</span><span class="stat-label">Villages Targeted</span></div>
+        <div class="stat"><span class="stat-num">6</span><span class="stat-label">Languages Supported</span></div>
+        <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Emergency SOS</span></div>
+        <div class="stat"><span class="stat-num">PWA</span><span class="stat-label">Works Offline</span></div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card" onclick="showSection('symptom')">
+          <span class="feat-icon">🎙️</span>
+          <h3>Voice Symptom Logger</h3>
+          <p>Speak your symptoms in your language. No typing needed.</p>
+        </div>
+        <div class="feature-card" onclick="showSection('symptom')">
+          <span class="feat-icon">🩺</span>
+          <h3>Symptom Checker</h3>
+          <p>Get preliminary disease guidance instantly.</p>
+        </div>
+        <div class="feature-card" onclick="showSection('scanner')">
+          <span class="feat-icon">🔬</span>
+          <h3>Disease Scanner</h3>
+          <p>Visual aid to identify possible skin or visible conditions.</p>
+        </div>
+        <div class="feature-card" onclick="showSection('queue')">
+          <span class="feat-icon">🏨</span>
+          <h3>Hospital Queue</h3>
+          <p>Book digital tokens and track live queue at govt hospitals.</p>
+        </div>
+        <div class="feature-card" onclick="showSection('asha')">
+          <span class="feat-icon">👩‍⚕️</span>
+          <h3>ASHA Dashboard</h3>
+          <p>Community health workers can register and assist patients.</p>
+        </div>
+        <div class="feature-card" onclick="showSection('sos')">
+          <span class="feat-icon">🚨</span>
+          <h3>Emergency SOS</h3>
+          <p>One-tap ambulance dispatch with GPS location sharing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYMPTOM CHECKER SECTION -->
+    <section id="symptom" class="section hidden">
+      <h2 class="section-title">🩺 Symptom Checker</h2>
+      <p class="section-sub">Select or speak your symptoms to get preliminary guidance.</p>
+
+      <div class="card">
+        <h3>Step 1 — Enter Patient Info</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" id="patientName" placeholder="Patient name" />
+          </div>
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" id="patientAge" placeholder="Age" min="1" max="120" />
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="patientGender">
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Step 2 — Select Symptoms</h3>
+        <div class="symptom-tags" id="symptomTags">
+          <span class="tag" onclick="toggleTag(this)">Fever</span>
+          <span class="tag" onclick="toggleTag(this)">Headache</span>
+          <span class="tag" onclick="toggleTag(this)">Cough</span>
+          <span class="tag" onclick="toggleTag(this)">Cold</span>
+          <span class="tag" onclick="toggleTag(this)">Body Pain</span>
+          <span class="tag" onclick="toggleTag(this)">Vomiting</span>
+          <span class="tag" onclick="toggleTag(this)">Diarrhea</span>
+          <span class="tag" onclick="toggleTag(this)">Chest Pain</span>
+          <span class="tag" onclick="toggleTag(this)">Breathlessness</span>
+          <span class="tag" onclick="toggleTag(this)">Skin Rash</span>
+          <span class="tag" onclick="toggleTag(this)">Fatigue</span>
+          <span class="tag" onclick="toggleTag(this)">Sore Throat</span>
+          <span class="tag" onclick="toggleTag(this)">Joint Pain</span>
+          <span class="tag" onclick="toggleTag(this)">Abdominal Pain</span>
+          <span class="tag" onclick="toggleTag(this)">Dizziness</span>
+          <span class="tag" onclick="toggleTag(this)">Eye Redness</span>
+          <span class="tag" onclick="toggleTag(this)">Nausea</span>
+          <span class="tag" onclick="toggleTag(this)">Loss of Appetite</span>
+        </div>
+
+        <div class="voice-section">
+          <button class="btn-voice" id="voiceBtn" onclick="startVoiceInput()">
+            🎙️ Speak Symptoms
+          </button>
+          <p id="voiceStatus" class="voice-status"></p>
+          <p id="voiceTranscript" class="voice-transcript"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Step 3 — Get Guidance</h3>
+        <button class="btn-primary full-width" onclick="checkSymptoms()">Analyze Symptoms</button>
+      </div>
+
+      <div id="symptomResult" class="result-card hidden"></div>
+    </section>
+
+    <!-- DISEASE SCANNER SECTION -->
+    <section id="scanner" class="section hidden">
+      <h2 class="section-title">🔬 Visual Disease Scanner</h2>
+      <p class="section-sub">Upload or capture an image for a possible visual match. This is a prototype aid — not a medical diagnosis.</p>
+
+      <div class="card scanner-card">
+        <div class="upload-area" id="uploadArea" onclick="document.getElementById('imgInput').click()">
+          <span class="upload-icon">📷</span>
+          <p>Click to upload or capture image</p>
+          <p class="upload-hint">Supports JPG, PNG — Max 5MB</p>
+          <input type="file" id="imgInput" accept="image/*" capture="environment" onchange="previewImage(event)" hidden />
+        </div>
+        <img id="previewImg" class="preview-img hidden" alt="Preview" />
+        <button class="btn-primary full-width mt-1" onclick="runScanner()">🔍 Scan Image</button>
+      </div>
+
+      <div id="scanResult" class="result-card hidden"></div>
+
+      <div class="card mt-1">
+        <h3>⚠️ Disclaimer</h3>
+        <p class="disclaimer">This scanner is a <strong>prototype visual aid</strong> for educational purposes only. It does <strong>not</strong> provide a medical diagnosis. Always consult a qualified doctor for any health concern.</p>
+      </div>
+    </section>
+
+    <!-- HOSPITAL QUEUE SECTION -->
+    <section id="queue" class="section hidden">
+      <h2 class="section-title">🏨 Hospital Queue Management</h2>
+      <p class="section-sub">Book a digital token and track live queue at your nearest government hospital.</p>
+
+      <div class="card">
+        <h3>Select Hospital & Department</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>District</label>
+            <select id="districtSelect" onchange="loadHospitals()">
+              <option value="">Select District</option>
+              <option>Varanasi</option>
+              <option>Lucknow</option>
+              <option>Patna</option>
+              <option>Jaipur</option>
+              <option>Bhopal</option>
+              <option>Nagpur</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Hospital</label>
+            <select id="hospitalSelect">
+              <option value="">Select Hospital</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Department</label>
+            <select id="deptSelect">
+              <option value="">Select Department</option>
+              <option>General OPD</option>
+              <option>Pediatrics</option>
+              <option>Gynecology</option>
+              <option>Orthopedics</option>
+              <option>Cardiology</option>
+              <option>Dermatology</option>
+              <option>ENT</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="bookToken()">📋 Book Token</button>
+      </div>
+
+      <div id="tokenResult" class="result-card hidden"></div>
+
+      <div class="card mt-1">
+        <h3>📊 Live Queue Status</h3>
+        <div class="queue-board" id="queueBoard">
+          <div class="queue-item now-serving">
+            <span class="q-label">Now Serving</span>
+            <span class="q-num" id="nowServing">T-042</span>
+          </div>
+          <div class="queue-item">
+            <span class="q-label">Next</span>
+            <span class="q-num">T-043</span>
+          </div>
+          <div class="queue-item">
+            <span class="q-label">Waiting</span>
+            <span class="q-num" id="waitingCount">18 patients</span>
+          </div>
+          <div class="queue-item">
+            <span class="q-label">Avg Wait</span>
+            <span class="q-num">~35 min</span>
+          </div>
+        </div>
+        <button class="btn-secondary mt-1" onclick="refreshQueue()">🔄 Refresh Queue</button>
+      </div>
+    </section>
+
+    <!-- ASHA DASHBOARD SECTION -->
+    <section id="asha" class="section hidden">
+      <h2 class="section-title">👩‍⚕️ ASHA Worker Dashboard</h2>
+      <p class="section-sub">Community health workers can register patients and book hospital slots on their behalf.</p>
+
+      <div class="card">
+        <h3>ASHA Worker Login</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>ASHA ID</label>
+            <input type="text" id="ashaId" placeholder="e.g. ASHA-UP-2024-001" />
+          </div>
+          <div class="form-group">
+            <label>PIN</label>
+            <input type="password" id="ashaPin" placeholder="4-digit PIN" maxlength="4" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="ashaLogin()">Login</button>
+      </div>
+
+      <div id="ashaDashboard" class="hidden">
+        <div class="asha-welcome card">
+          <h3>Welcome, <span id="ashaName">Sunita Devi</span> 👋</h3>
+          <p>Village: <strong id="ashaVillage">Rampur, Varanasi</strong> | Patients Registered Today: <strong id="ashaCount">3</strong></p>
+        </div>
+
+        <div class="card mt-1">
+          <h3>Register New Patient</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Patient Name</label>
+              <input type="text" id="ap_name" placeholder="Full name" />
+            </div>
+            <div class="form-group">
+              <label>Age</label>
+              <input type="number" id="ap_age" placeholder="Age" />
+            </div>
+            <div class="form-group">
+              <label>Mobile</label>
+              <input type="tel" id="ap_mobile" placeholder="10-digit number" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Chief Complaint</label>
+              <input type="text" id="ap_complaint" placeholder="Main health issue" />
+            </div>
+            <div class="form-group">
+              <label>Preferred Hospital</label>
+              <select id="ap_hospital">
+                <option>District Hospital, Varanasi</option>
+                <option>CHC Rampur</option>
+                <option>PHC Sewapuri</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="registerPatient()">Register & Book Slot</button>
+        </div>
+
+        <div id="ashaPatientList" class="card mt-1">
+          <h3>Today's Registered Patients</h3>
+          <table class="patient-table">
+            <thead>
+              <tr><th>Name</th><th>Age</th><th>Complaint</th><th>Token</th><th>Status</th></tr>
+            </thead>
+            <tbody id="patientTableBody">
+              <tr><td>Ramesh Kumar</td><td>45</td><td>Fever, Body Pain</td><td>T-031</td><td><span class="badge badge-done">Consulted</span></td></tr>
+              <tr><td>Savitri Devi</td><td>32</td><td>Pregnancy Check</td><td>T-038</td><td><span class="badge badge-wait">Waiting</span></td></tr>
+              <tr><td>Mohan Lal</td><td>60</td><td>Chest Pain</td><td>T-041</td><td><span class="badge badge-urgent">Urgent</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOS / EMERGENCY SECTION -->
+    <section id="sos" class="section hidden">
+      <h2 class="section-title">🚨 Emergency SOS</h2>
+      <p class="section-sub">One-tap emergency dispatch — ambulance, blood bank alerts, and emergency contacts.</p>
+
+      <div class="sos-grid">
+        <div class="sos-card sos-ambulance" onclick="triggerSOS('ambulance')">
+          <span class="sos-icon">🚑</span>
+          <h3>Call Ambulance</h3>
+          <p>Dispatch nearest ambulance with your GPS location</p>
+        </div>
+        <div class="sos-card sos-blood" onclick="triggerSOS('blood')">
+          <span class="sos-icon">🩸</span>
+          <h3>Blood Bank Alert</h3>
+          <p>Alert nearest blood banks for emergency requirement</p>
+        </div>
+        <div class="sos-card sos-contact" onclick="triggerSOS('contact')">
+          <span class="sos-icon">📞</span>
+          <h3>Emergency Contacts</h3>
+          <p>Notify your saved emergency contacts instantly</p>
+        </div>
+        <div class="sos-card sos-accident" onclick="triggerSOS('accident')">
+          <span class="sos-icon">⚠️</span>
+          <h3>Accident Spot SOS</h3>
+          <p>Report accident location and request immediate help</p>
+        </div>
+      </div>
+
+      <div class="card mt-1">
+        <h3>📍 Your Location</h3>
+        <div id="locationDisplay" class="location-box">
+          <p id="locationText">📡 Fetching location...</p>
+          <button class="btn-secondary" onclick="getLocation()">📍 Refresh Location</button>
+        </div>
+      </div>
+
+      <div id="sosResult" class="result-card hidden"></div>
+
+      <div class="card mt-1">
+        <h3>🆘 National Emergency Numbers</h3>
+        <div class="emergency-numbers">
+          <a href="tel:108" class="em-num">🚑 108 — Ambulance</a>
+          <a href="tel:102" class="em-num">🤱 102 — Women Helpline</a>
+          <a href="tel:100" class="em-num">👮 100 — Police</a>
+          <a href="tel:1097" class="em-num">🩸 1097 — Blood Bank</a>
+          <a href="tel:104" class="em-num">🏥 104 — Health Helpline</a>
+          <a href="tel:112" class="em-num">🆘 112 — National Emergency</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>🌿 Digital Sanjeevani — A Student Prototype Project | Built for Rural India</p>
+    <p>⚠️ This app is a prototype for educational/hackathon purposes. Not a substitute for professional medical advice.</p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
